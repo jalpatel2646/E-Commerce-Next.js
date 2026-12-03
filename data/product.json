@@ -1,0 +1,258 @@
+[
+  {
+    "name": "Classic Oxford Cotton Shirt",
+    "description": "Tailored breathable Oxford cotton shirt built for everyday comfort and crisp smart-casual styling.",
+    "price": 1899,
+    "stock": 25,
+    "category": "fashion",
+    "subCategory": "mens",
+    "brand": "Verve",
+    "images": [
+      "https://images.unsplash.com/photo-1596755094514-f87e34085b2c?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["S", "M", "L", "XL"],
+    "rating": 4.5,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Relaxed Linen Overshirt",
+    "description": "Lightweight linen-blend overshirt with natural drape, chest pockets, and matte buttons.",
+    "price": 2499,
+    "stock": 18,
+    "category": "fashion",
+    "subCategory": "mens",
+    "brand": "Verve",
+    "images": [
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["M", "L", "XL"],
+    "rating": 4.3,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Pleated Midi Trench Dress",
+    "description": "Structured midi dress featuring a belted waist, soft twill finish, and effortless movement.",
+    "price": 3299,
+    "stock": 14,
+    "category": "fashion",
+    "subCategory": "womens",
+    "brand": "Atelier",
+    "images": [
+      "https://images.unsplash.com/photo-1595777457583-95e059d581b8?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["XS", "S", "M", "L"],
+    "rating": 4.7,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Merino Knit Cardigan",
+    "description": "Fine-gauge merino wool cardigan designed for layering across cool mornings and air-conditioned offices.",
+    "price": 2799,
+    "stock": 4,
+    "category": "fashion",
+    "subCategory": "womens",
+    "brand": "Atelier",
+    "images": [
+      "https://images.unsplash.com/photo-1434389677669-e08b4cac3105?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["S", "M", "L"],
+    "rating": 4.6,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Studio ANC Wireless Headphones",
+    "description": "Over-ear active noise-cancelling headphones with 40-hour battery life, multipoint Bluetooth, and plush memory-foam earcups.",
+    "price": 7999,
+    "stock": 20,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "SonicLab",
+    "images": [
+      "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Matte Black", "Warm Silver"],
+    "rating": 4.8,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Pulse True Wireless Earbuds",
+    "description": "Compact pocket-sized earbuds with crisp vocal clarity, IPX5 sweat resistance, and USB-C fast charging.",
+    "price": 3499,
+    "stock": 35,
+    "category": "electronics",
+    "subCategory": "audio",
+    "brand": "SonicLab",
+    "images": [
+      "https://images.unsplash.com/photo-1590658268037-6bf12165a8df?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Graphite", "Pearl White"],
+    "rating": 4.4,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "AeroPhone 15 Pro 5G",
+    "description": "6.3-inch OLED 120Hz smartphone with triple-lens pro camera, all-day battery, and aerospace aluminum frame.",
+    "price": 54999,
+    "stock": 10,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "AeroTech",
+    "images": [
+      "https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["128GB", "256GB", "512GB"],
+    "rating": 4.9,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "MagCharge 15W Wireless Stand",
+    "description": "Weighted aluminum magnetic charging stand for phones and earbuds with braided USB-C cable.",
+    "price": 1999,
+    "stock": 3,
+    "category": "electronics",
+    "subCategory": "mobile",
+    "brand": "AeroTech",
+    "images": [
+      "https://images.unsplash.com/photo-1586816879360-004f5b0c51e3?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Space Gray", "Silver"],
+    "rating": 4.3,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Heritage Minimalist Watch",
+    "description": "40mm brushed stainless steel timepiece with sapphire crystal glass and quick-release Italian leather strap.",
+    "price": 5999,
+    "stock": 16,
+    "category": "accessories",
+    "subCategory": "watches",
+    "brand": "Chrono",
+    "images": [
+      "https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Tan Leather", "Black Mesh"],
+    "rating": 4.7,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Field Chronograph Watch",
+    "description": "Water-resistant 10ATM chronograph with luminous hands and durable canvas strap.",
+    "price": 6899,
+    "stock": 11,
+    "category": "accessories",
+    "subCategory": "watches",
+    "brand": "Chrono",
+    "images": [
+      "https://images.unsplash.com/photo-1524592094714-0f0654e20314?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Olive", "Navy"],
+    "rating": 4.6,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Commuter Leather Backpack",
+    "description": "Padded 16-inch laptop compartment, hidden passport pocket, and weather-resistant full-grain leather.",
+    "price": 4599,
+    "stock": 19,
+    "category": "accessories",
+    "subCategory": "bags",
+    "brand": "Nomad",
+    "images": [
+      "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Espresso", "Charcoal"],
+    "rating": 4.8,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Weekend Canvas Duffel",
+    "description": "Cabin-sized 38L waxed canvas duffel bag with detachable shoulder strap and reinforced brass hardware.",
+    "price": 3899,
+    "stock": 12,
+    "category": "accessories",
+    "subCategory": "bags",
+    "brand": "Nomad",
+    "images": [
+      "https://images.unsplash.com/photo-1548036328-c9fa89d128fa?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Sand", "Olive"],
+    "rating": 4.5,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Artisan Ceramic Pour-Over Set",
+    "description": "Hand-glazed stoneware dripper and carafe crafted for clean, balanced morning filter coffee.",
+    "price": 2199,
+    "stock": 22,
+    "category": "lifestyle",
+    "subCategory": "home",
+    "brand": "Hearth",
+    "images": [
+      "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Speckled Cream", "Slate"],
+    "rating": 4.7,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Woven Merino Throw Blanket",
+    "description": "Ultra-soft herringbone throw blanket woven from ethically sourced wool for living rooms and bedrooms.",
+    "price": 2999,
+    "stock": 5,
+    "category": "lifestyle",
+    "subCategory": "home",
+    "brand": "Hearth",
+    "images": [
+      "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Oatmeal", "Terracotta"],
+    "rating": 4.6,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Nordic Brass Desk Lamp",
+    "description": "Adjustable warm-dimming LED desk lamp with spun metal shade and tactile rotary dimmer.",
+    "price": 3499,
+    "stock": 15,
+    "category": "lifestyle",
+    "subCategory": "lighting",
+    "brand": "Luma",
+    "images": [
+      "https://images.unsplash.com/photo-1507473885765-e6ed057f782c?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Brushed Brass", "Matte Black"],
+    "rating": 4.8,
+    "numReviews": 0,
+    "isActive": true
+  },
+  {
+    "name": "Amber Glass Table Lantern",
+    "description": "Cordless rechargeable ambient table light with three warm brightness presets and 24-hour runtime.",
+    "price": 1799,
+    "stock": 28,
+    "category": "lifestyle",
+    "subCategory": "lighting",
+    "brand": "Luma",
+    "images": [
+      "https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?auto=format&fit=crop&w=900&q=80"
+    ],
+    "variants": ["Amber", "Smoke"],
+    "rating": 4.4,
+    "numReviews": 0,
+    "isActive": true
+  }
+]

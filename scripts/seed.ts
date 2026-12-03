@@ -1,0 +1,103 @@
+import fs from "fs";
+import path from "path";
+import bcrypt from "bcryptjs";
+import mongoose from "mongoose";
+import { User } from "../src/models/User";
+import { Product } from "../src/models/Product";
+
+function loadEnvLocal() {
+  const envPath = path.resolve(process.cwd(), ".env.local");
+  if (!fs.existsSync(envPath)) return;
+  const content = fs.readFileSync(envPath, "utf-8");
+  for (const line of content.split(/\r?\n/)) {
+    const trimmed = line.trim();
+    if (!trimmed || trimmed.startsWith("#")) continue;
+    const eqIndex = trimmed.indexOf("=");
+    if (eqIndex === -1) continue;
+    const key = trimmed.slice(0, eqIndex).trim();
+    const rawValue = trimmed.slice(eqIndex + 1).trim();
+    const value = rawValue.replace(/^["']|["']$/g, "");
+    if (!process.env[key]) {
+      process.env[key] = value;
+    }
+  }
+}
+
+async function seed() {
+  loadEnvLocal();
+
+  const uri = process.env.MONGODB_URI;
+  if (!uri) {
+    throw new Error("MONGODB_URI is missing. Set it in .env.local before running the seed script.");
+  }
+
+  await mongoose.connect(uri);
+  console.log("Connected to MongoDB.");
+
+  // Seed Admin and Demo User
+  const adminEmail = "admin@ecommerce.test";
+  const adminPasswordHash = await bcrypt.hash("Admin@123", 10);
+  await User.findOneAndUpdate(
+    { email: adminEmail },
+    {
+      name: "Store Admin",
+      email: adminEmail,
+      password: adminPasswordHash,
+      role: "ADMIN",
+    },
+    { upsert: true, new: true }
+  );
+
+  const userEmail = "user@ecommerce.test";
+  const userPasswordHash = await bcrypt.hash("User@123", 10);
+  await User.findOneAndUpdate(
+    { email: userEmail },
+    {
+      name: "Demo Customer",
+      email: userEmail,
+      password: userPasswordHash,
+      role: "USER",
+    },
+    { upsert: true, new: true }
+  );
+  console.log("Seeded admin (admin@ecommerce.test) and demo user (user@ecommerce.test).");
+
+  // Seed Products
+  const dataPath = path.resolve(process.cwd(), "data", "product.json");
+  const rawProducts = JSON.parse(fs.readFileSync(dataPath, "utf-8"));
+
+  let createdOrUpdated = 0;
+  for (const item of rawProducts) {
+    await Product.findOneAndUpdate(
+      { name: item.name },
+      {
+        $set: {
+          description: item.description,
+          price: item.price,
+          stock: item.stock,
+          category: item.category.toLowerCase(),
+          subCategory: item.subCategory.toLowerCase(),
+          brand: item.brand,
+          images: item.images,
+          variants: item.variants,
+          isActive: item.isActive ?? true,
+        },
+        $setOnInsert: {
+          rating: item.rating ?? 0,
+          numReviews: item.numReviews ?? 0,
+        },
+      },
+      { upsert: true, new: true }
+    );
+    createdOrUpdated++;
+  }
+
+  console.log(`Seeded ${createdOrUpdated} products from data/product.json.`);
+  await mongoose.disconnect();
+  console.log("Done.");
+}
+
+seed().catch((err) => {
+  console.error("Seed failed:", err);
+  process.exit(1);
+});

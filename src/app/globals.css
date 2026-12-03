@@ -1,8 +1,29 @@
 @import "tailwindcss";
 
+/* =========================
+   ATELIER VESPER TOKENS
+========================= */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #faf8f5;
+  --foreground: #1c1917;
+
+  --primary: #7a1f2d;
+  --primary-hover: #5e1622;
+
+  --secondary: #f2ede6;
+  --muted: #6b655e;
+
+  --border: #e6e1d8;
+  --border-strong: #d0c8bc;
+  --card: #ffffff;
+  --admin-bg: #f6f5f2;
+
+  --radius: 8px;
+}
+
+@theme inline {
+  --font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-serif), ui-serif, Georgia, serif;
 }
 
 * {
@@ -16,5 +37,60 @@ html {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+.font-editorial {
+  font-family: var(--font-serif), ui-serif, Georgia, serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f2ede6;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #d0c8bc;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #7a1f2d;
+}
+
+::selection {
+  background: #7a1f2d;
+  color: #ffffff;
 }
