@@ -35,7 +35,7 @@ export default function RegisterForm({ callbackUrl = "/" }: { callbackUrl?: stri
               href={`/login${callbackUrl !== "/" ? `?callbackUrl=${encodeURIComponent(callbackUrl)}` : ""}`}
               className="font-semibold underline"
             >
-              Sign in now â†’
+              Sign in now →
             </Link>
           )}
         </div>

@@ -1,4 +1,4 @@
-# E-Commerce Next.js Store
+# The Meridian House — E-Commerce Store
 
 A full-stack Next.js (App Router) e-commerce application with a public **Storefront**, authenticated **Customer Account** portal, and role-protected **Admin Panel**, backed by MongoDB & Mongoose, Auth.js (NextAuth), Zustand, React Hook Form, and Zod.
 

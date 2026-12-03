@@ -108,7 +108,7 @@ export default async function AdminProductsPage({
                     {product.category} / {product.subCategory}
                   </td>
                   <td className="px-4 py-3 font-semibold">
-                    â‚¹{product.price.toLocaleString("en-IN")}
+                    ₹{product.price.toLocaleString("en-IN")}
                   </td>
                   <td className="px-4 py-3">{product.stock}</td>
                   <td className="px-4 py-3">

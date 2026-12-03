@@ -43,7 +43,7 @@ export default async function ProductsPage({
         <h1 className="mt-1.5 text-3xl font-semibold tracking-tight sm:text-4xl">
           {params.category
             ? `${params.category.charAt(0).toUpperCase()}${params.category.slice(1)}${
-                params.subCategory ? ` â€” ${params.subCategory}` : ""
+                params.subCategory ? ` — ${params.subCategory}` : ""
               }`
             : "The Archive Catalog"}
         </h1>

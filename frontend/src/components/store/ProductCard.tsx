@@ -65,19 +65,19 @@ export default function ProductCard({ product }: { product: IProductDTO }) {
         </Link>
 
         <p className="mt-0.5 text-xs capitalize text-[var(--muted)]">
-          {product.category} Â· {product.subCategory}
+          {product.category} · {product.subCategory}
         </p>
       </div>
 
       <div className="flex items-center justify-between border-t border-[var(--border)] px-4 py-2.5">
         <span className="tabular-nums text-base font-semibold text-[var(--foreground)]">
-          â‚¹{product.price.toLocaleString("en-IN")}
+          ₹{product.price.toLocaleString("en-IN")}
         </span>
         <Link
           href={`/products/${product._id}`}
           className="text-xs font-semibold text-[var(--primary)] hover:underline"
         >
-          Inspect â†’
+          Inspect →
         </Link>
       </div>
     </article>

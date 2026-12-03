@@ -24,7 +24,7 @@ export default function ContactPage() {
           </div>
           <div>
             <p className="font-semibold">Support Hours</p>
-            <p className="text-[var(--muted)]">Monday â€“ Saturday, 9:00 AM â€“ 6:00 PM IST</p>
+            <p className="text-[var(--muted)]">Monday – Saturday, 9:00 AM – 6:00 PM IST</p>
           </div>
           <div>
             <p className="font-semibold">Warehouse & Returns Desk</p>

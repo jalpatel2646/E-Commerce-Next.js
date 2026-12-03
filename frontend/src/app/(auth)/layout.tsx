@@ -18,13 +18,13 @@ export default async function AuthLayout({
       <Link href="/" className="mb-8 inline-flex items-center gap-2.5">
         <Image
           src="/images/logo.svg"
-          alt="Atelier Vesper"
+          alt="The Meridian House"
           width={28}
           height={28}
           priority
         />
         <span className="font-editorial text-2xl font-semibold tracking-tight text-[var(--foreground)]">
-          Atelier Vesper
+          The Meridian House
         </span>
       </Link>
       <div className="w-full max-w-md rounded-lg border border-[var(--border)] bg-white p-8">

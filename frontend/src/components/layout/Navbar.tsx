@@ -12,13 +12,13 @@ export default function Navbar() {
           <Link href="/" className="inline-flex items-center gap-2.5 shrink-0">
             <Image
               src="/images/logo.svg"
-              alt="Atelier Vesper"
+              alt="The Meridian House"
               width={28}
               height={28}
               priority
             />
             <span className="font-editorial text-xl font-semibold tracking-tight text-[var(--foreground)]">
-              Atelier Vesper
+              The Meridian House
             </span>
           </Link>
 

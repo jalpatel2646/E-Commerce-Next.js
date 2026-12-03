@@ -100,7 +100,7 @@ export default function LoginForm({ callbackUrl = "/" }: { callbackUrl?: string 
             onChange={(e) => setPassword(e.target.value)}
             aria-describedby={fieldErrors.password ? "login-password-error" : undefined}
             className="mt-1.5 w-full rounded-lg border border-[var(--border)] px-3.5 py-2.5 text-sm focus:border-[var(--primary)] focus:outline-none"
-            placeholder="â€¢â€¢â€¢â€¢â€¢â€¢â€¢â€¢"
+            placeholder="••••••••"
           />
           {fieldErrors.password && (
             <p id="login-password-error" role="alert" className="mt-1 text-xs text-red-600">

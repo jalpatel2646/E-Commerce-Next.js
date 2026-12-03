@@ -90,14 +90,14 @@ export default async function MyOrdersPage({
                       month: "short",
                       year: "numeric",
                     })}{" "}
-                    â€¢ {order.items.reduce((sum, i) => sum + i.quantity, 0)} item(s)
+                    • {order.items.reduce((sum, i) => sum + i.quantity, 0)} item(s)
                   </p>
                 </div>
 
                 <div className="flex items-center gap-4">
                   <OrderStatusBadge status={order.status} />
                   <span className="text-base font-bold">
-                    â‚¹{order.total.toLocaleString("en-IN")}
+                    ₹{order.total.toLocaleString("en-IN")}
                   </span>
                 </div>
               </div>

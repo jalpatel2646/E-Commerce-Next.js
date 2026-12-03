@@ -15,9 +15,9 @@ export default function TermsPage() {
             1. Orders & Cash on Delivery
           </h2>
           <p>
-            All orders placed on Ecommerce Store are processed with Cash on Delivery
-            (COD). Order totals, including applicable shipping fees (free above â‚¹999,
-            otherwise â‚¹49), are calculated on the server at checkout.
+            All orders placed on The Meridian House are processed with Cash on Delivery
+            (COD). Order totals, including applicable shipping fees (free above ₹999,
+            otherwise ₹49), are calculated on the server at checkout.
           </p>
         </section>
         <section className="space-y-2 text-sm leading-7 text-[var(--muted)]">

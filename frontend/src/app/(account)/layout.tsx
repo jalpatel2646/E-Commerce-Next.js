@@ -49,7 +49,7 @@ export default async function AccountLayout({
                   href="/products"
                   className="mt-2 border-t border-[var(--border)] px-3 pt-3 text-xs font-medium text-[var(--muted)] hover:text-[var(--primary)]"
                 >
-                  â† Continue Shopping
+                  ← Continue Shopping
                 </Link>
               </nav>
             </aside>

@@ -124,7 +124,7 @@ export default function CartPage() {
                     Variant: {item.variant}
                   </p>
                   <p className="mt-1 text-sm font-medium">
-                    â‚¹{item.price.toLocaleString("en-IN")}
+                    ₹{item.price.toLocaleString("en-IN")}
                   </p>
                 </div>
 
@@ -160,7 +160,7 @@ export default function CartPage() {
                   </div>
 
                   <p className="min-w-[80px] text-right font-semibold">
-                    â‚¹{(item.price * item.quantity).toLocaleString("en-IN")}
+                    ₹{(item.price * item.quantity).toLocaleString("en-IN")}
                   </p>
 
                   <button
@@ -185,24 +185,24 @@ export default function CartPage() {
             <div className="mt-4 space-y-3 border-b border-[var(--border)] pb-4 text-sm">
               <div className="flex justify-between">
                 <span className="text-[var(--muted)]">Subtotal</span>
-                <span className="font-medium">â‚¹{subtotal.toLocaleString("en-IN")}</span>
+                <span className="font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
               </div>
               <div className="flex justify-between">
                 <span className="text-[var(--muted)]">Shipping</span>
                 <span className="font-medium">
-                  {shippingFee === 0 ? "Free" : `â‚¹${shippingFee}`}
+                  {shippingFee === 0 ? "Free" : `₹${shippingFee}`}
                 </span>
               </div>
               {subtotal < FREE_SHIPPING_THRESHOLD && (
                 <p className="text-xs text-[var(--muted)]">
-                  Add â‚¹{(FREE_SHIPPING_THRESHOLD - subtotal).toLocaleString("en-IN")} more for free shipping.
+                  Add ₹{(FREE_SHIPPING_THRESHOLD - subtotal).toLocaleString("en-IN")} more for free shipping.
                 </p>
               )}
             </div>
 
             <div className="mt-4 flex justify-between text-base font-bold">
               <span>Total</span>
-              <span>â‚¹{total.toLocaleString("en-IN")}</span>
+              <span>₹{total.toLocaleString("en-IN")}</span>
             </div>
 
             <Button

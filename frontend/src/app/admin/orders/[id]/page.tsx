@@ -56,7 +56,7 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-                Autumn â€” Winter Edition
+                Autumn — Winter Edition
               </p>
 
               <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[52px]">
@@ -73,7 +73,7 @@ export default async function HomePage() {
                   href="/products"
                   className="inline-flex items-center justify-center rounded-md bg-[var(--primary)] px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-[var(--primary-hover)]"
                 >
-                  Shop Collection â†’
+                  Shop Collection →
                 </Link>
 
                 <Link
@@ -106,7 +106,7 @@ export default async function HomePage() {
                   The Heritage Linen &amp; Leather Edit
                 </p>
                 <p className="mt-0.5 tabular-nums text-xs text-[var(--muted)]">
-                  Starting from â‚¹1,799
+                  Starting from ₹1,799
                 </p>
               </div>
             </div>
@@ -131,7 +131,7 @@ export default async function HomePage() {
               href="/categories"
               className="hidden text-sm font-semibold text-[var(--primary)] hover:underline sm:block"
             >
-              View all departments â†’
+              View all departments →
             </Link>
           </div>
 
@@ -181,7 +181,7 @@ export default async function HomePage() {
                 href="/products?sort=rating"
                 className="text-sm font-semibold text-[var(--primary)] hover:underline"
               >
-                View All â†’
+                View All →
               </Link>
             </div>
 
@@ -211,7 +211,7 @@ export default async function HomePage() {
                 href="/products?sort=newest"
                 className="text-sm font-semibold text-[var(--primary)] hover:underline"
               >
-                Shop Newest â†’
+                Shop Newest →
               </Link>
             </div>
 
@@ -267,7 +267,7 @@ export default async function HomePage() {
                   Complimentary Shipping
                 </h3>
                 <p className="mt-1 text-xs text-[var(--muted)]">
-                  Free delivery on all orders above â‚¹999 across India.
+                  Free delivery on all orders above ₹999 across India.
                 </p>
               </div>
             </div>

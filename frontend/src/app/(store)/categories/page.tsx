@@ -51,7 +51,7 @@ export default async function CategoriesPage() {
                       href={`/categories/${cat.name}/${sub}`}
                       className="text-sm capitalize text-[var(--muted)] hover:text-[var(--primary)]"
                     >
-                      {sub} â†’
+                      {sub} →
                     </Link>
                   </li>
                 ))}

@@ -12,17 +12,17 @@ export default function Footer() {
             <Link href="/" className="inline-flex items-center gap-2.5">
               <Image
                 src="/images/logo.svg"
-                alt="Atelier Vesper"
+                alt="The Meridian House"
                 width={28}
                 height={28}
               />
               <span className="font-editorial text-xl font-semibold tracking-tight">
-                Atelier Vesper
+                The Meridian House
               </span>
             </Link>
 
             <p className="mt-4 max-w-xs text-sm leading-6 text-[var(--muted)]">
-              Objects of quiet permanence for wardrobe, study, and living spaceâ€”crafted
+              Objects of quiet permanence for wardrobe, study, and living space—crafted
               with enduring materials and straightforward utility.
             </p>
           </div>
@@ -99,11 +99,11 @@ export default function Footer() {
             </h3>
 
             <ul className="space-y-2.5 text-sm text-[var(--muted)]">
-              <li>concierge@ateliervesper.in</li>
-              <li>Mon â€“ Sat, 9:00 AM â€“ 6:00 PM IST</li>
+              <li>concierge@themeridianhouse.in</li>
+              <li>Mon – Sat, 9:00 AM – 6:00 PM IST</li>
               <li>
                 <Link href="/contact" className="transition-colors hover:text-[var(--primary)]">
-                  Contact Studio â†’
+                  Contact Studio →
                 </Link>
               </li>
             </ul>
@@ -111,8 +111,8 @@ export default function Footer() {
         </div>
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center text-xs text-[var(--muted)] sm:flex-row sm:text-left">
-          <p>Â© {new Date().getFullYear()} Atelier Vesper Retail. All rights reserved.</p>
-          <p>Mumbai Â· Bengaluru Â· New Delhi</p>
+          <p>&copy; {new Date().getFullYear()} The Meridian House. All rights reserved.</p>
+          <p>Mumbai &middot; Bengaluru &middot; New Delhi</p>
         </div>
       </Container>
     </footer>

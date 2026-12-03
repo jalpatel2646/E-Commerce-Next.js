@@ -185,7 +185,7 @@ export default function ProductFiltersSidebar({
       {/* Price Range */}
       <div>
         <h3 className="mb-2.5 text-xs font-semibold uppercase tracking-wide text-[var(--muted)]">
-          Price Range (â‚¹)
+          Price Range (₹)
         </h3>
         <form onSubmit={applyPriceFilter} className="space-y-2.5">
           <div className="grid grid-cols-2 gap-2">

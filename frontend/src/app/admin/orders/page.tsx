@@ -121,7 +121,7 @@ export default async function AdminOrdersPage({
                       {order.items.reduce((sum, i) => sum + i.quantity, 0)}
                     </td>
                     <td className="px-4 py-3 font-semibold">
-                      â‚¹{order.total.toLocaleString("en-IN")}
+                      ₹{order.total.toLocaleString("en-IN")}
                     </td>
                     <td className="px-4 py-3">
                       <OrderStatusBadge status={order.status} />
@@ -131,7 +131,7 @@ export default async function AdminOrdersPage({
                         href={`/admin/orders/${order._id}`}
                         className="text-xs font-semibold text-slate-900 hover:underline"
                       >
-                        Manage â†’
+                        Manage →
                       </Link>
                     </td>
                   </tr>

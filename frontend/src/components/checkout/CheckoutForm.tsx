@@ -201,11 +201,11 @@ export default function CheckoutForm({
               <div>
                 <p className="font-medium">{item.name}</p>
                 <p className="text-xs text-[var(--muted)]">
-                  {item.variant} Ã— {item.quantity}
+                  {item.variant} × {item.quantity}
                 </p>
               </div>
               <span className="font-medium">
-                â‚¹{(item.price * item.quantity).toLocaleString("en-IN")}
+                ₹{(item.price * item.quantity).toLocaleString("en-IN")}
               </span>
             </li>
           ))}
@@ -214,15 +214,15 @@ export default function CheckoutForm({
         <div className="mt-4 space-y-2 text-sm">
           <div className="flex justify-between">
             <span className="text-[var(--muted)]">Subtotal</span>
-            <span>â‚¹{subtotal.toLocaleString("en-IN")}</span>
+            <span>₹{subtotal.toLocaleString("en-IN")}</span>
           </div>
           <div className="flex justify-between">
             <span className="text-[var(--muted)]">Shipping</span>
-            <span>{shippingFee === 0 ? "Free" : `â‚¹${shippingFee}`}</span>
+            <span>{shippingFee === 0 ? "Free" : `₹${shippingFee}`}</span>
           </div>
           <div className="flex justify-between border-t border-[var(--border)] pt-3 text-base font-bold">
             <span>Total</span>
-            <span>â‚¹{total.toLocaleString("en-IN")}</span>
+            <span>₹{total.toLocaleString("en-IN")}</span>
           </div>
         </div>
       </aside>

@@ -48,7 +48,7 @@ export default async function AdminDashboardPage() {
       {/* Revenue Ledger Cards */}
       <section className="space-y-3">
         <h2 className="text-xs font-semibold uppercase tracking-[0.12em] text-[var(--muted)]">
-          Revenue Ledger (COD Delivered âˆ’ Returned)
+          Revenue Ledger (COD Delivered − Returned)
         </h2>
         <Suspense
           fallback={
@@ -94,7 +94,7 @@ export default async function AdminDashboardPage() {
               href="/admin/orders?status=ALL"
               className="text-xs font-semibold text-[var(--primary)] hover:underline"
             >
-              View All â†’
+              View All →
             </Link>
           </div>
 
@@ -127,7 +127,7 @@ export default async function AdminDashboardPage() {
                         <OrderStatusBadge status={order.status as OrderStatus} />
                       </td>
                       <td className="px-3 py-3 text-right tabular-nums font-semibold">
-                        â‚¹{order.total.toLocaleString("en-IN")}
+                        ₹{order.total.toLocaleString("en-IN")}
                       </td>
                     </tr>
                   ))}
@@ -152,7 +152,7 @@ export default async function AdminDashboardPage() {
 
           <div className="rounded-lg border border-[var(--border)] bg-white p-5">
             <h2 className="font-editorial text-xl font-semibold">
-              Low Stock Alerts (â‰¤ 5)
+              Low Stock Alerts (≤ 5)
             </h2>
             {stats.lowStockProducts.length === 0 ? (
               <p className="mt-3 text-sm text-[var(--muted)]">All products well stocked.</p>

@@ -191,7 +191,7 @@ export default function ProductForm({
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div>
           <label htmlFor="prod-price" className="block text-sm font-medium">
-            Price (â‚¹)
+            Price (₹)
           </label>
           <input
             id="prod-price"

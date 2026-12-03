@@ -16,8 +16,8 @@ export default function AboutPage() {
           Thoughtfully curated everyday essentials.
         </h1>
         <p className="text-base leading-7 text-[var(--muted)]">
-          Ecommerce Store brings together modern fashion, reliable electronics,
-          minimalist accessories, and warm lifestyle piecesâ€”all backed by
+          The Meridian House brings together modern fashion, reliable electronics,
+          minimalist accessories, and warm lifestyle pieces—all backed by
           transparent pricing, Cash on Delivery convenience, and a 7-day easy
           return policy.
         </p>

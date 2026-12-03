@@ -101,7 +101,7 @@ export default function WishlistPage() {
                   {product.name}
                 </Link>
                 <p className="mt-1 text-sm font-bold">
-                  â‚¹{product.price.toLocaleString("en-IN")}
+                  ₹{product.price.toLocaleString("en-IN")}
                 </p>
 
                 <div className="mt-auto flex items-center justify-between gap-2 pt-4">
@@ -109,7 +109,7 @@ export default function WishlistPage() {
                     href={`/products/${product._id}`}
                     className="text-xs font-semibold text-[var(--primary)] hover:underline"
                   >
-                    View Product â†’
+                    View Product →
                   </Link>
                   <button
                     type="button"

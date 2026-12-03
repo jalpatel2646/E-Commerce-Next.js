@@ -20,8 +20,8 @@ const sans = Plus_Jakarta_Sans({
 
 export const metadata: Metadata = {
   title: {
-    default: "Ecommerce Store",
-    template: "%s | Ecommerce Store",
+    default: "The Meridian House",
+    template: "%s | The Meridian House",
   },
   description: "Curated everyday essentials crafted with timeless design.",
 };

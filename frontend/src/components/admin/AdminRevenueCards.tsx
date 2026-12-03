@@ -22,7 +22,7 @@ export default async function AdminRevenueCards() {
             {card.label}
           </p>
           <p className="mt-2 tabular-nums text-2xl font-semibold text-[#1c1917]">
-            â‚¹{card.value.toLocaleString("en-IN")}
+            ₹{card.value.toLocaleString("en-IN")}
           </p>
         </div>
       ))}

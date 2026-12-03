@@ -45,7 +45,7 @@ export default async function AdminLayout({
       <aside className="hidden w-64 shrink-0 flex-col border-r border-[#d0c8bc]/20 bg-[#1c1917] text-[#faf8f5] md:flex">
         <div className="border-b border-[#d0c8bc]/15 px-6 py-5">
           <p className="font-editorial text-xl font-semibold text-[#faf8f5]">
-            Atelier Vesper
+            The Meridian House
           </p>
           <p className="mt-0.5 text-[10px] font-semibold uppercase tracking-[0.18em] text-[#b8b0a4]">
             Admin Console
@@ -60,7 +60,7 @@ export default async function AdminLayout({
             className="flex items-center justify-center gap-2 rounded-md border border-[#d0c8bc]/30 px-3 py-2 text-xs font-medium text-[#e6e1d8] transition-colors hover:bg-white/10 hover:text-white"
           >
             <Store size={15} strokeWidth={1.5} />
-            â† Back to Storefront
+            ← Back to Storefront
           </Link>
         </div>
       </aside>
@@ -89,7 +89,7 @@ export default async function AdminLayout({
             </Link>
           </div>
           <p className="hidden text-xs font-medium uppercase tracking-[0.12em] text-[var(--muted)] md:block">
-            Atelier Vesper Â· Merchant Operations
+            The Meridian House &middot; Merchant Operations
           </p>
           <div className="flex items-center gap-3 text-xs">
             <span className="rounded-md bg-[#1c1917] px-2.5 py-1 text-[11px] font-semibold text-[#faf8f5]">

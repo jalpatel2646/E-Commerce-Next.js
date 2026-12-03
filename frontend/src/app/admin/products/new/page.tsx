@@ -14,7 +14,7 @@ export default function NewProductPage() {
           href="/admin/products"
           className="text-xs font-medium text-slate-500 hover:text-slate-900"
         >
-          â† Back to Products
+          ← Back to Products
         </Link>
         <h1 className="mt-1 text-2xl font-bold tracking-tight">Add New Product</h1>
       </div>
