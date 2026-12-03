@@ -34,25 +34,33 @@ A full-stack Next.js (App Router) e-commerce application with a public **Storefr
 
 1. **Install dependencies**:
    ```bash
+   cd frontend
    npm install
    ```
 
 2. **Configure environment variables**:
-   Copy `.env.example` to `.env.local` and fill in your values:
+   Copy `frontend/.env.example` to `frontend/.env.local` and fill in your values:
    - `MONGODB_URI` — MongoDB Atlas or local MongoDB connection string
    - `AUTH_SECRET` — Random secret string for NextAuth JWT signing
+   - `NEXTAUTH_URL` — `http://localhost:3000` (or your deployed Vercel URL)
    - `AUTH_GOOGLE_ID` — Google OAuth Client ID (optional for Credentials login)
    - `AUTH_GOOGLE_SECRET` — Google OAuth Client Secret (optional for Credentials login)
 
-3. **Seed the database** (imports products from `data/product.json` and creates test accounts):
+3. **Seed the database** (imports products from `backend/data/product.json` and creates test accounts):
    ```bash
-   npx tsx scripts/seed.ts
+   cd frontend
+   npm run seed
    ```
 
 4. **Run the development server**:
    ```bash
+   cd frontend
    npm run dev
    ```
+
+5. **Deploy on Vercel**:
+   - Import the repository in Vercel and set **Root Directory** to `frontend`.
+   - Add the environment variables above in Vercel Project Settings.
 
 ### Seeded Test Accounts
 - **Admin**: `admin@ecommerce.test` / `Admin@123`

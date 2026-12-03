@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { LayoutDashboard, Package, ShoppingCart } from "lucide-react";
+import { LayoutDashboard, Package, ShoppingCart, Users, MessageSquare } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function AdminSidebarNav({
@@ -21,6 +21,8 @@ export default function AdminSidebarNav({
       badge: pendingCount > 0 ? pendingCount : undefined,
     },
     { href: "/admin/products", label: "Products", Icon: Package },
+    { href: "/admin/users", label: "Users", Icon: Users },
+    { href: "/admin/reviews", label: "Reviews", Icon: MessageSquare },
   ];
 
   return (

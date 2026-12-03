@@ -2,6 +2,7 @@ import { connectToDatabase } from "@/backend/lib/mongodb";
 import { Order } from "@/backend/models/Order";
 import { Product } from "@/backend/models/Product";
 import { User } from "@/backend/models/User";
+import { Review } from "@/backend/models/Review";
 import { RevenueEntry } from "@/backend/models/RevenueEntry";
 import { getRevenueDateRanges } from "@/backend/lib/date-ranges";
 
@@ -109,4 +110,47 @@ export async function getAdminDashboardStats() {
       };
     }),
   };
+}
+
+export async function getAllUsersAdmin() {
+  await connectToDatabase();
+  const [users, orderCounts] = await Promise.all([
+    User.find({}).select("name email role createdAt").sort({ createdAt: -1 }).lean(),
+    Order.aggregate([{ $group: { _id: "$user", count: { $sum: 1 } } }]),
+  ]);
+
+  const countMap = new Map(orderCounts.map((r) => [String(r._id), Number(r.count)]));
+
+  return users.map((u) => ({
+    _id: String(u._id),
+    name: String(u.name),
+    email: String(u.email),
+    role: String(u.role),
+    orderCount: countMap.get(String(u._id)) ?? 0,
+    createdAt: new Date(u.createdAt).toISOString(),
+  }));
+}
+
+export async function getAllReviewsAdmin() {
+  await connectToDatabase();
+  const docs = await Review.find({})
+    .populate("product", "name")
+    .populate("user", "name email")
+    .sort({ createdAt: -1 })
+    .lean();
+
+  return docs.map((doc) => {
+    const prod = doc.product as unknown as { _id?: unknown; name?: string } | null;
+    const usr = doc.user as unknown as { name?: string; email?: string } | null;
+    return {
+      _id: String(doc._id),
+      productId: String(prod?._id ?? doc.product),
+      productName: prod?.name ?? "Deleted Product",
+      userName: usr?.name ?? "Customer",
+      userEmail: usr?.email ?? "",
+      rating: Number(doc.rating),
+      comment: String(doc.comment),
+      createdAt: new Date(doc.createdAt).toISOString(),
+    };
+  });
 }

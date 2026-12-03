@@ -78,6 +78,12 @@ export default async function AdminLayout({
             <Link href="/admin/products" className="text-xs font-medium text-[var(--muted)] hover:text-[var(--foreground)]">
               Products
             </Link>
+            <Link href="/admin/users" className="text-xs font-medium text-[var(--muted)] hover:text-[var(--foreground)]">
+              Users
+            </Link>
+            <Link href="/admin/reviews" className="text-xs font-medium text-[var(--muted)] hover:text-[var(--foreground)]">
+              Reviews
+            </Link>
             <Link href="/" className="text-xs font-medium text-[var(--primary)]">
               Store
             </Link>
