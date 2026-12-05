@@ -1,9 +1,9 @@
 import Link from "next/link";
 import {
   Shirt,
-  Headphones,
-  Watch,
-  Lamp,
+  Layers,
+  Feather,
+  Scissors,
   Truck,
   ShieldCheck,
   RotateCcw,
@@ -17,28 +17,28 @@ export const revalidate = 60;
 
 const categories = [
   {
-    name: "Fashion",
-    slug: "fashion",
-    description: "Tailored garments for daily wear",
+    name: "Outerwear",
+    slug: "outerwear",
+    description: "Cashmere coats & structured blazers",
+    Icon: Layers,
+  },
+  {
+    name: "Knitwear",
+    slug: "knitwear",
+    description: "Scottish cashmere & fine merino",
+    Icon: Feather,
+  },
+  {
+    name: "Shirting",
+    slug: "shirting",
+    description: "Como silk & Irish linen",
     Icon: Shirt,
   },
   {
-    name: "Electronics",
-    slug: "electronics",
-    description: "Precision audio and mobile tools",
-    Icon: Headphones,
-  },
-  {
-    name: "Accessories",
-    slug: "accessories",
-    description: "Timepieces and leather goods",
-    Icon: Watch,
-  },
-  {
-    name: "Lifestyle",
-    slug: "lifestyle",
-    description: "Objects for a calm living space",
-    Icon: Lamp,
+    name: "Tailoring",
+    slug: "tailoring",
+    description: "Bespoke trousers & evening silhouettes",
+    Icon: Scissors,
   },
 ];
 
@@ -56,16 +56,16 @@ export default async function HomePage() {
           <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-5">
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-                Autumn — Winter Edition
+                Autumn — Winter Sartorial Edit
               </p>
 
               <h1 className="mt-4 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-[52px]">
-                Objects of quiet permanence for daily ritual.
+                Tailored garments of quiet permanence.
               </h1>
 
               <p className="mt-5 max-w-prose text-base leading-7 text-[var(--muted)]">
-                Curated garments, acoustic instruments, and home objects selected
-                for enduring craft, honest materials, and quiet utility.
+                Bespoke outerwear, Scottish cashmere knitwear, and Como silk
+                shirting crafted in limited runs for enduring wardrobe elegance.
               </p>
 
               <div className="mt-8 flex flex-wrap gap-3">
@@ -80,7 +80,7 @@ export default async function HomePage() {
                   href="/categories"
                   className="inline-flex items-center justify-center rounded-md border border-[var(--border)] bg-white px-6 py-2.5 text-sm font-semibold text-[var(--foreground)] transition-colors hover:bg-[var(--secondary)]"
                 >
-                  Browse Categories
+                  Browse Departments
                 </Link>
               </div>
             </div>
@@ -92,7 +92,7 @@ export default async function HomePage() {
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src="https://images.unsplash.com/photo-1441986300917-64674bd600d8"
-                    alt="The Meridian House curated garments and essentials"
+                    alt="The Meridian House luxury tailoring and garments"
                     className="h-full w-full object-cover"
                   />
                 </div>
@@ -100,13 +100,13 @@ export default async function HomePage() {
 
               <div className="mt-4 rounded-lg border border-[var(--border)] bg-white p-4 lg:absolute lg:bottom-6 lg:left-6 lg:mt-0 lg:max-w-xs">
                 <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[var(--primary)]">
-                  Curated Study No. 04
+                  Atelier Study No. 04
                 </p>
                 <p className="mt-1 font-editorial text-lg font-semibold text-[var(--foreground)]">
-                  The Heritage Linen &amp; Leather Edit
+                  The Cashmere &amp; Mulberry Silk Edit
                 </p>
                 <p className="mt-0.5 tabular-nums text-xs text-[var(--muted)]">
-                  Starting from ₹1,799
+                  Pieces from ₹12,900
                 </p>
               </div>
             </div>
@@ -120,10 +120,10 @@ export default async function HomePage() {
           <div className="mb-8 flex items-end justify-between gap-4">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-                Departments
+                Wardrobe Departments
               </p>
               <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-                Browse by Category
+                Shop by Category
               </h2>
             </div>
 
@@ -171,10 +171,10 @@ export default async function HomePage() {
             <div className="mb-8 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-                  Signature Selection
+                  Signature Tailoring
                 </p>
                 <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
-                  Featured Products
+                  Featured Garments
                 </h2>
               </div>
               <Link
@@ -201,7 +201,7 @@ export default async function HomePage() {
             <div className="mb-8 flex items-end justify-between gap-4">
               <div>
                 <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
-                  Latest Additions
+                  Latest Releases
                 </p>
                 <h2 className="mt-1 text-3xl font-semibold tracking-tight sm:text-4xl">
                   New Arrivals
@@ -229,17 +229,17 @@ export default async function HomePage() {
         <Container>
           <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#d0c8bc]">
-              Our Philosophy
+              Our House Standard
             </p>
 
             <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-              Crafted in small batches, designed to age with grace rather than
-              expire with the season.
+              Cut from noble natural fibers, tailored to age with grace rather
+              than expire with the season.
             </h2>
 
             <p className="mt-5 max-w-xl text-sm leading-7 text-[#d0c8bc]">
-              Every object in our archive is chosen for material longevity,
-              balanced proportion, and straightforward value.
+              Every garment in our house archive is constructed from traceable
+              cashmere, mulberry silk, and virgin wool with hand-finished seams.
             </p>
 
             <div className="mt-8">
@@ -264,10 +264,10 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                  Complimentary Shipping
+                  Complimentary Garment Courier
                 </h3>
                 <p className="mt-1 text-xs text-[var(--muted)]">
-                  Free delivery on all orders above ₹999 across India.
+                  Insured delivery in breathable garment bags on orders above ₹999.
                 </p>
               </div>
             </div>
@@ -281,7 +281,7 @@ export default async function HomePage() {
                   Cash on Delivery
                 </h3>
                 <p className="mt-1 text-xs text-[var(--muted)]">
-                  Pay conveniently upon doorstep arrival with order tracking.
+                  Pay conveniently upon doorstep arrival with full order tracking.
                 </p>
               </div>
             </div>
@@ -292,7 +292,7 @@ export default async function HomePage() {
               </div>
               <div>
                 <h3 className="text-sm font-semibold text-[var(--foreground)]">
-                  7-Day Easy Returns
+                  7-Day Atelier Returns
                 </h3>
                 <p className="mt-1 text-xs text-[var(--muted)]">
                   Request a return directly from your account within 7 days.

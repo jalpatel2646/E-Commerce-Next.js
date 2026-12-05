@@ -36,27 +36,27 @@ export default function Footer() {
             <ul className="space-y-2.5 text-sm text-[var(--muted)]">
               <li>
                 <Link href="/products" className="transition-colors hover:text-[var(--primary)]">
-                  All Products
+                  All Garments
                 </Link>
               </li>
               <li>
-                <Link href="/categories/fashion" className="transition-colors hover:text-[var(--primary)]">
-                  Fashion
+                <Link href="/categories/outerwear" className="transition-colors hover:text-[var(--primary)]">
+                  Outerwear
                 </Link>
               </li>
               <li>
-                <Link href="/categories/electronics" className="transition-colors hover:text-[var(--primary)]">
-                  Electronics
+                <Link href="/categories/knitwear" className="transition-colors hover:text-[var(--primary)]">
+                  Knitwear
                 </Link>
               </li>
               <li>
-                <Link href="/categories/accessories" className="transition-colors hover:text-[var(--primary)]">
-                  Accessories
+                <Link href="/categories/shirting" className="transition-colors hover:text-[var(--primary)]">
+                  Shirting
                 </Link>
               </li>
               <li>
-                <Link href="/categories/lifestyle" className="transition-colors hover:text-[var(--primary)]">
-                  Lifestyle
+                <Link href="/categories/tailoring" className="transition-colors hover:text-[var(--primary)]">
+                  Tailoring
                 </Link>
               </li>
             </ul>

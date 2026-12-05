@@ -10,34 +10,34 @@ export default function AboutPage() {
     <Container className="py-14">
       <div className="mx-auto max-w-3xl space-y-6">
         <p className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
-          Our Story
+          Our Craft Ledger
         </p>
-        <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">
-          Thoughtfully curated everyday essentials.
+        <h1 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+          Luxury tailoring &amp; noble natural fibers.
         </h1>
         <p className="text-base leading-7 text-[var(--muted)]">
-          The Meridian House brings together modern fashion, reliable electronics,
-          minimalist accessories, and warm lifestyle pieces—all backed by
-          transparent pricing, Cash on Delivery convenience, and a 7-day easy
-          return policy.
+          The Meridian House is a luxury clothing atelier dedicated to quiet
+          permanence—crafting bespoke coats, Scottish cashmere knitwear, Como
+          silk shirting, and structured wool tailoring backed by transparent
+          Cash on Delivery service and a 7-day return window.
         </p>
         <div className="grid gap-6 pt-4 sm:grid-cols-3">
-          <div className="rounded-xl border border-[var(--border)] bg-white p-5">
-            <h2 className="font-semibold">Quality First</h2>
+          <div className="rounded-lg border border-[var(--border)] bg-white p-5">
+            <h2 className="font-semibold">Noble Fibers</h2>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Every product is vetted for durability and everyday utility.
+              Mongolian cashmere, Sea Island cotton, Como silk, and English barathea wool.
             </p>
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-white p-5">
-            <h2 className="font-semibold">Fast Dispatch</h2>
+          <div className="rounded-lg border border-[var(--border)] bg-white p-5">
+            <h2 className="font-semibold">Atelier Construction</h2>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Orders are confirmed and dispatched promptly with clear status tracking.
+              Single-needle seams, horn buttons, and hand-finished lapels.
             </p>
           </div>
-          <div className="rounded-xl border border-[var(--border)] bg-white p-5">
-            <h2 className="font-semibold">Customer Support</h2>
+          <div className="rounded-lg border border-[var(--border)] bg-white p-5">
+            <h2 className="font-semibold">Private Client Care</h2>
             <p className="mt-2 text-sm text-[var(--muted)]">
-              Hassle-free cancellations before shipping and 7-day returns after delivery.
+              Insured garment delivery and 7-day effortless returns from your account.
             </p>
           </div>
         </div>

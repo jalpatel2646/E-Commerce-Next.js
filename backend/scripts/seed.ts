@@ -65,6 +65,13 @@ async function seed() {
   // Seed Products
   const dataPath = path.resolve(__dirname, "..", "data", "product.json");
   const rawProducts = JSON.parse(fs.readFileSync(dataPath, "utf-8"));
+  const seededNames = rawProducts.map((p: { name: string }) => p.name);
+
+  // Deactivate any older products not in the current luxury clothing dataset
+  await Product.updateMany(
+    { name: { $nin: seededNames } },
+    { $set: { isActive: false } }
+  );
 
   let createdOrUpdated = 0;
   for (const item of rawProducts) {
