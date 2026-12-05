@@ -46,6 +46,22 @@ A full-stack Next.js (App Router) e-commerce platform with a public **Storefront
 
 ---
 
+## Screenshots
+
+### Storefront Home
+![Storefront Home](docs/screenshots/storefront-home.png)
+
+### Storefront Catalog & Filters (`/products`)
+![Storefront Catalog](docs/screenshots/storefront-products.png)
+
+### Atelier Inspection Room (`/inspect`)
+![Atelier Inspection Room](docs/screenshots/storefront-inspect.png)
+
+### Admin Console Dashboard (`/admin`)
+![Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+---
+
 ## Test Accounts
 
 - **Admin**: `admin@ecommerce.test` / `Admin@123`
