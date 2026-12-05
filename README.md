@@ -4,7 +4,9 @@
 
 
 
----
+<p align="center">
+  <img src="docs/section-divider.svg" alt="" width="100%" />
+</p>
 
 ## Implemented Features
 
@@ -45,7 +47,9 @@
 - **State Management**: Zustand (`persist` middleware)
 - **Forms & Validation**: React Hook Form, `@hookform/resolvers`, Zod, Server Actions
 
----
+<p align="center">
+  <img src="docs/section-divider.svg" alt="" width="100%" />
+</p>
 
 ## Screenshots
 
@@ -58,9 +62,15 @@
 ### Admin Console Dashboard (`/admin`)
 ![Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
----
+<p align="center">
+  <img src="docs/section-divider.svg" alt="" width="100%" />
+</p>
 
 ## Order Status Transition Table
+
+<p align="center">
+  <img src="docs/order-flow.svg" alt="Order Status &amp; Revenue Ledger Flow" width="100%" />
+</p>
 
 Enforced on both the server (`backend/lib/order-status.ts`) and UI:
 
