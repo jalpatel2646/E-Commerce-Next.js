@@ -10,17 +10,33 @@ export default function ProductCard({ product }: { product: IProductDTO }) {
   const { productIds, hasHydrated, toggleItem } = useWishlistStore();
   const wishlisted = hasHydrated && productIds.includes(product._id);
   const imageUrl = product.images[0] || "/images/logo.svg";
+  const secondaryImageUrl = product.images[1];
 
   return (
-    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-white transition-colors hover:border-[var(--border-strong)]">
+    <article className="group flex h-full flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-white transition-[border-color,transform,box-shadow] duration-500 ease-[cubic-bezier(0.19,1,0.22,1)] hover:-translate-y-1 hover:border-[var(--border-strong)] hover:shadow-[0_14px_34px_-16px_rgba(28,25,23,0.16)]">
       <div className="relative aspect-[3/4] overflow-hidden border-b border-[var(--border)] bg-[var(--secondary)]">
-        <Link href={`/products/${product._id}`} className="block h-full w-full">
+        <Link
+          href={`/products/${product._id}`}
+          data-cursor="inspect"
+          className="relative block h-full w-full"
+        >
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={imageUrl}
             alt={product.name}
-            className="h-full w-full object-cover transition-opacity duration-200 group-hover:opacity-95"
+            className={cn(
+              "h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.06]",
+              secondaryImageUrl && "group-hover:opacity-0 transition-[transform,opacity] duration-700"
+            )}
           />
+          {secondaryImageUrl && (
+            /* eslint-disable-next-line @next/next/no-img-element */
+            <img
+              src={secondaryImageUrl}
+              alt={`${product.name} alternate view`}
+              className="absolute inset-0 h-full w-full object-cover opacity-0 transition-[transform,opacity] duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.06] group-hover:opacity-100"
+            />
+          )}
         </Link>
 
         <button

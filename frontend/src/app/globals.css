@@ -94,3 +94,111 @@ img {
   background: #7a1f2d;
   color: #ffffff;
 }
+
+/* =========================
+   LUSION EDITORIAL MOTION
+========================= */
+:root {
+  --ease-lusion: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+@keyframes lusion-mask-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 105%, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lusion-fade-up {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 28px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes lusion-image-settle {
+  0% {
+    opacity: 0;
+    transform: scale(1.09);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes lusion-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.lusion-hero-mask {
+  overflow: hidden;
+}
+
+.lusion-hero-mask > * {
+  animation: lusion-mask-up 0.95s var(--ease-lusion) both;
+}
+
+.lusion-hero-fade {
+  animation: lusion-fade-up 0.9s var(--ease-lusion) both;
+}
+
+.lusion-hero-image {
+  animation: lusion-image-settle 1.2s var(--ease-lusion) both;
+}
+
+.lusion-reveal {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.85s var(--ease-lusion),
+    transform 0.85s var(--ease-lusion);
+  will-change: opacity, transform;
+}
+
+.lusion-reveal.lusion-reveal-scale {
+  transform: scale(0.96) translate3d(0, 18px, 0);
+}
+
+.lusion-reveal.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.lusion-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: lusion-marquee 34s linear infinite;
+}
+
+.lusion-marquee-track:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lusion-hero-mask > *,
+  .lusion-hero-fade,
+  .lusion-hero-image,
+  .lusion-marquee-track {
+    animation: none !important;
+  }
+
+  .lusion-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}

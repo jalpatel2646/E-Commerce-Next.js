@@ -2,6 +2,7 @@
 import AnnouncementBar from "@/components/layout/AnnouncementBar";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
+import { LusionCursor, ScrollProgressBar } from "@/components/motion/LusionMotion";
 
 export default function StoreLayout({
   children,
@@ -10,6 +11,8 @@ export default function StoreLayout({
 }>) {
   return (
     <>
+      <ScrollProgressBar />
+      <LusionCursor />
       <AnnouncementBar />
       <Navbar />
 

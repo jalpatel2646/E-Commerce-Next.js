@@ -4,6 +4,7 @@ import { getProducts } from "@/backend/services/product.service";
 import ProductCard from "@/components/store/ProductCard";
 import ProductSortBar from "@/components/store/ProductSortBar";
 import Pagination from "@/components/store/Pagination";
+import { Reveal } from "@/components/motion/LusionMotion";
 
 export const revalidate = 60;
 
@@ -69,8 +70,10 @@ export default async function ProductsPage({
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {data.products.map((product) => (
-            <ProductCard key={product._id} product={product} />
+          {data.products.map((product, idx) => (
+            <Reveal key={product._id} delay={(idx % 3) * 70} scale>
+              <ProductCard product={product} />
+            </Reveal>
           ))}
         </div>
       )}
