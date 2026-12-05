@@ -1,6 +1,6 @@
 <p align="center">
   <img
-    src="https://capsule-render.vercel.app/api?type=waving&color=0:FAF7F2,100:E5D5C3&height=220&section=header&text=The%20Meridian%20House&fontSize=52&fontColor=6B1D2F&animation=fadeIn&fontAlignY=35&desc=Timeless%20Apparel%20%26%20Curated%20Accessories%20Atelier&descAlignY=58&descSize=19"
+    src="docs/header.svg"
     width="100%"
     alt="The Meridian House - Timeless Apparel & Curated Accessories Atelier"
   />
