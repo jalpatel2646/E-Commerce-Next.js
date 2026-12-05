@@ -2,9 +2,7 @@
   <img src="docs/meridian-header.svg" alt="The Meridian House" width="100%" />
 </div>
 
-<p align="center">
-  A full-stack Next.js (App Router) e-commerce platform with a public <strong>Storefront</strong>, authenticated <strong>Customer Account</strong> portal, and role-protected <strong>Admin Console</strong>, built with MongoDB &amp; Mongoose, Auth.js (NextAuth), Zustand, React Hook Form, and Zod.
-</p>
+
 
 ---
 
