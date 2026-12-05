@@ -18,27 +18,27 @@ export const revalidate = 60;
 
 const categories = [
   {
-    name: "Outerwear",
-    slug: "outerwear",
-    description: "Cashmere coats & structured blazers",
-    Icon: Layers,
+    name: "Shirting",
+    slug: "shirting",
+    description: "Pure linen, structured cotton & printed shirts",
+    Icon: Shirt,
   },
   {
-    name: "Knitwear",
-    slug: "knitwear",
-    description: "Scottish cashmere & fine merino",
+    name: "Womenswear",
+    slug: "womenswear",
+    description: "Velvet dresses, co-ords, kurtas & tops",
     Icon: Feather,
   },
   {
-    name: "Shirting",
-    slug: "shirting",
-    description: "Como silk & Irish linen",
-    Icon: Shirt,
+    name: "Outerwear",
+    slug: "outerwear",
+    description: "Harrington jackets, overshirts & bombers",
+    Icon: Layers,
   },
   {
     name: "Tailoring",
     slug: "tailoring",
-    description: "Bespoke trousers & evening silhouettes",
+    description: "Corduroy trousers, linen pants & denim",
     Icon: Scissors,
   },
 ];
@@ -61,7 +61,7 @@ export default async function HomePage() {
                   className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]"
                   style={{ animationDelay: "60ms" }}
                 >
-                  Autumn — Winter Sartorial Edit
+                  The Seasonal Sartorial Archive
                 </p>
               </div>
 
@@ -78,8 +78,9 @@ export default async function HomePage() {
                 className="lusion-hero-fade mt-5 max-w-prose text-base leading-7 text-[var(--muted)]"
                 style={{ animationDelay: "260ms" }}
               >
-                Bespoke outerwear, Scottish cashmere knitwear, and Como silk
-                shirting crafted in limited runs for enduring wardrobe elegance.
+                Breathable linen shirting, structured tailoring, evening velvet,
+                and everyday streetwear—curated from India&apos;s finest contemporary
+                clothing houses.
               </p>
 
               <div
@@ -128,10 +129,10 @@ export default async function HomePage() {
                   Atelier Study No. 04
                 </p>
                 <p className="mt-1 font-editorial text-lg font-semibold text-[var(--foreground)]">
-                  The Cashmere &amp; Mulberry Silk Edit
+                  The Linen, Corduroy &amp; Evening Edit
                 </p>
                 <p className="mt-0.5 tabular-nums text-xs text-[var(--muted)]">
-                  Pieces from ₹12,900
+                  Curated pieces from ₹449
                 </p>
               </div>
             </ParallaxFrame>
@@ -299,13 +300,14 @@ export default async function HomePage() {
               </p>
 
               <h2 className="mt-4 text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl">
-                Cut from noble natural fibers, tailored to age with grace rather
-                than expire with the season.
+                Cut from breathable natural cottons, crisp linens, and rich
+                velvets—made to wear with ease across every season.
               </h2>
 
               <p className="mt-5 max-w-xl text-sm leading-7 text-[#d0c8bc]">
-                Every garment in our house archive is constructed from traceable
-                cashmere, mulberry silk, and virgin wool with hand-finished seams.
+                Every garment in our house archive is inspected for weave,
+                proportion, and lasting comfort across menswear, womenswear, and
+                tailored essentials.
               </p>
 
               <div className="mt-8">

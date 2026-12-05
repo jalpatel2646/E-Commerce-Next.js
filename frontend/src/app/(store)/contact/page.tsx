@@ -1,36 +1,48 @@
 import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
+import { Reveal } from "@/components/motion/LusionMotion";
 
 export const metadata: Metadata = {
-  title: "Contact Us",
+  title: "Contact Studio",
 };
 
 export default function ContactPage() {
   return (
     <Container className="py-14">
       <div className="mx-auto max-w-2xl space-y-6">
-        <p className="text-xs font-semibold uppercase tracking-widest text-[var(--primary)]">
-          Get in Touch
-        </p>
-        <h1 className="text-3xl font-bold tracking-tight">Contact Us</h1>
-        <p className="text-sm leading-7 text-[var(--muted)]">
-          Have a question about your order, delivery, or returns? Reach out to our
-          support team using the details below.
-        </p>
-        <div className="space-y-4 rounded-xl border border-[var(--border)] bg-white p-6 text-sm">
-          <div>
-            <p className="font-semibold">Customer Support Email</p>
-            <p className="text-[var(--muted)]">support@ecommercestore.test</p>
+        <Reveal>
+          <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
+            Client Concierge
+          </p>
+          <h1 className="mt-2 font-editorial text-3xl font-semibold tracking-tight sm:text-4xl">
+            Contact The Meridian House
+          </h1>
+          <p className="mt-3 text-sm leading-7 text-[var(--muted)]">
+            Have a question about garment sizing, delivery, or returns? Reach out to
+            our client concierge team using the details below.
+          </p>
+        </Reveal>
+
+        <Reveal delay={80}>
+          <div className="space-y-4 rounded-lg border border-[var(--border)] bg-white p-6 text-sm">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+                Concierge Email
+              </p>
+              <p className="mt-0.5 font-medium text-[var(--foreground)]">
+                themeridianhouse@gmail.com
+              </p>
+            </div>
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.1em] text-[var(--muted)]">
+                Studio Hours
+              </p>
+              <p className="mt-0.5 font-medium text-[var(--foreground)]">
+                Monday – Saturday, 9:00 AM – 6:00 PM IST
+              </p>
+            </div>
           </div>
-          <div>
-            <p className="font-semibold">Support Hours</p>
-            <p className="text-[var(--muted)]">Monday – Saturday, 9:00 AM – 6:00 PM IST</p>
-          </div>
-          <div>
-            <p className="font-semibold">Warehouse & Returns Desk</p>
-            <p className="text-[var(--muted)]">42 Commerce Avenue, Bengaluru 560001</p>
-          </div>
-        </div>
+        </Reveal>
       </div>
     </Container>
   );

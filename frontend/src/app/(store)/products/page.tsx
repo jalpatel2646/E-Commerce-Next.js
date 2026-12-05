@@ -49,7 +49,7 @@ export default async function ProductsPage({
             : "The Archive Catalog"}
         </h1>
         <p className="mt-1 tabular-nums text-sm text-[var(--muted)]">
-          Showing {data.products.length} of {data.total} curated objects
+          Showing {data.products.length} of {data.total} tailored garments
         </p>
       </div>
 

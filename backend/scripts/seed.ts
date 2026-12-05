@@ -74,7 +74,10 @@ async function seed() {
   );
 
   let createdOrUpdated = 0;
-  for (const item of rawProducts) {
+  const baseTime = Date.now();
+  for (const [idx, item] of rawProducts.entries()) {
+    // Stagger createdAt in reverse index order so default "newest" sort preserves the mixed catalog order
+    const staggeredCreatedAt = new Date(baseTime - idx * 60_000);
     await Product.findOneAndUpdate(
       { name: item.name },
       {
@@ -88,13 +91,14 @@ async function seed() {
           images: item.images,
           variants: item.variants,
           isActive: item.isActive ?? true,
+          createdAt: staggeredCreatedAt,
         },
         $setOnInsert: {
           rating: item.rating ?? 0,
           numReviews: item.numReviews ?? 0,
         },
       },
-      { upsert: true, new: true }
+      { upsert: true, new: true, timestamps: false }
     );
     createdOrUpdated++;
   }

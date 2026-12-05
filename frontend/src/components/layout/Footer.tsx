@@ -40,6 +40,11 @@ export default function Footer() {
                 </Link>
               </li>
               <li>
+                <Link href="/inspect" className="transition-colors hover:text-[var(--primary)]">
+                  Inspect Room
+                </Link>
+              </li>
+              <li>
                 <Link href="/categories/outerwear" className="transition-colors hover:text-[var(--primary)]">
                   Outerwear
                 </Link>
@@ -52,6 +57,11 @@ export default function Footer() {
               <li>
                 <Link href="/categories/shirting" className="transition-colors hover:text-[var(--primary)]">
                   Shirting
+                </Link>
+              </li>
+              <li>
+                <Link href="/categories/womenswear" className="transition-colors hover:text-[var(--primary)]">
+                  Womenswear
                 </Link>
               </li>
               <li>
@@ -99,7 +109,7 @@ export default function Footer() {
             </h3>
 
             <ul className="space-y-2.5 text-sm text-[var(--muted)]">
-              <li>concierge@themeridianhouse.in</li>
+              <li>themeridianhouse@gmail.com</li>
               <li>Mon – Sat, 9:00 AM – 6:00 PM IST</li>
               <li>
                 <Link href="/contact" className="transition-colors hover:text-[var(--primary)]">
@@ -112,7 +122,7 @@ export default function Footer() {
 
         <div className="mt-6 flex flex-col items-center justify-between gap-3 text-center text-xs text-[var(--muted)] sm:flex-row sm:text-left">
           <p>&copy; {new Date().getFullYear()} The Meridian House. All rights reserved.</p>
-          <p>Mumbai &middot; Bengaluru &middot; New Delhi</p>
+          <p>India</p>
         </div>
       </Container>
     </footer>
