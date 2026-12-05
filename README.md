@@ -1,12 +1,10 @@
-<p align="center">
-  <img
-    src="docs/header.svg"
-    width="100%"
-    alt="The Meridian House - Timeless Apparel & Curated Accessories Atelier"
-  />
-</p>
+<div align="center">
+  <img src="docs/meridian-header.svg" alt="The Meridian House" width="100%" />
+</div>
 
-A full-stack Next.js (App Router) e-commerce platform with a public **Storefront**, authenticated **Customer Account** portal, and role-protected **Admin Console**, built with MongoDB & Mongoose, Auth.js (NextAuth), Zustand, React Hook Form, and Zod.
+<p align="center">
+  A full-stack Next.js (App Router) e-commerce platform with a public <strong>Storefront</strong>, authenticated <strong>Customer Account</strong> portal, and role-protected <strong>Admin Console</strong>, built with MongoDB &amp; Mongoose, Auth.js (NextAuth), Zustand, React Hook Form, and Zod.
+</p>
 
 ---
 
