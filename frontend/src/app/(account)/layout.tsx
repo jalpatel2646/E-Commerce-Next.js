@@ -28,6 +28,12 @@ export default async function AccountLayout({
 
               <nav className="mt-4 flex flex-col gap-1.5 text-sm">
                 <Link
+                  href="/account"
+                  className="rounded-lg px-3 py-2 font-medium hover:bg-gray-50 hover:text-[var(--primary)]"
+                >
+                  Profile
+                </Link>
+                <Link
                   href="/orders"
                   className="rounded-lg px-3 py-2 font-medium hover:bg-gray-50 hover:text-[var(--primary)]"
                 >

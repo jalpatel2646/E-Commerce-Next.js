@@ -76,6 +76,14 @@ export default function NavbarActions() {
                 </div>
 
                 <Link
+                  href="/account"
+                  onClick={() => setUserMenuOpen(false)}
+                  className="flex items-center gap-2.5 px-4 py-2 text-sm transition-colors hover:bg-[var(--secondary)]"
+                >
+                  <UserRound size={15} strokeWidth={1.5} /> My Profile
+                </Link>
+
+                <Link
                   href="/orders"
                   onClick={() => setUserMenuOpen(false)}
                   className="flex items-center gap-2.5 px-4 py-2 text-sm transition-colors hover:bg-[var(--secondary)]"

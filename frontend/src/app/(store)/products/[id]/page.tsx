@@ -9,9 +9,18 @@ import ProductDetailClient from "@/components/store/ProductDetailClient";
 import ProductReviewsSection from "@/components/store/ProductReviewsSection";
 import RelatedProductsSection from "@/components/store/RelatedProductsSection";
 import { Reveal } from "@/components/motion/LusionMotion";
-import { getProductById } from "@/backend/services/product.service";
+import { getProductById, getProducts } from "@/backend/services/product.service";
 
 export const revalidate = 60;
+
+export async function generateStaticParams() {
+  try {
+    const { products } = await getProducts({ limit: 12, sort: "newest" });
+    return products.map((p) => ({ id: p._id }));
+  } catch {
+    return [];
+  }
+}
 
 export async function generateMetadata({
   params,

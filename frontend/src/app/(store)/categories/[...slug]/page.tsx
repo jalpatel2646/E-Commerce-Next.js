@@ -1,221 +1,193 @@
-"use client";
-
 import Link from "next/link";
-import { useRouter } from "next/navigation";
-import { useSession } from "next-auth/react";
-import { Minus, Plus, Trash2, ShoppingBag } from "lucide-react";
+import type { Metadata } from "next";
 import Container from "@/components/ui/Container";
-import Button from "@/components/ui/Button";
-import { useCartStore } from "@/stores/cart.store";
-import { calculateOrderTotals, FREE_SHIPPING_THRESHOLD } from "@/backend/lib/pricing";
+import ProductCard from "@/components/store/ProductCard";
+import Pagination from "@/components/store/Pagination";
+import { Reveal } from "@/components/motion/LusionMotion";
+import {
+  getProductFilterFacets,
+  getProducts,
+} from "@/backend/services/product.service";
 
-export default function CartPage() {
-  const router = useRouter();
-  const { data: session } = useSession();
-  const {
-    items,
-    hasHydrated,
-    increaseQuantity,
-    decreaseQuantity,
-    removeItem,
-    clearCart,
-  } = useCartStore();
+export const revalidate = 60;
 
-  function syncWithServer() {
-    if (!session?.user) return;
-    const latest = useCartStore.getState().items;
-    fetch("/api/cart", {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        items: latest.map((i) => ({
-          productId: i.productId,
-          variant: i.variant,
-          quantity: i.quantity,
-        })),
-      }),
-    }).catch(() => {});
-  }
+function formatLabel(value: string) {
+  return value
+    .split("-")
+    .map((part) => part.charAt(0).toUpperCase() + part.slice(1))
+    .join(" ");
+}
 
-  function handleCheckout() {
-    if (!session?.user) {
-      router.push("/login?callbackUrl=/checkout");
-      return;
-    }
-    router.push("/checkout");
-  }
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ slug: string[] }>;
+}): Promise<Metadata> {
+  const { slug } = await params;
+  const category = slug[0] ? decodeURIComponent(slug[0]) : "Categories";
+  const subCategory = slug[1] ? decodeURIComponent(slug[1]) : undefined;
+  const title = subCategory
+    ? `${formatLabel(subCategory)} — ${formatLabel(category)}`
+    : formatLabel(category);
 
-  if (!hasHydrated) {
-    return (
-      <Container className="py-12">
-        <div className="h-64 animate-pulse rounded-xl bg-gray-100" />
-      </Container>
-    );
-  }
+  return {
+    title,
+    description: `Explore curated ${title.toLowerCase()} pieces at The Meridian House.`,
+  };
+}
 
-  const { subtotal, shippingFee, total } = calculateOrderTotals(items);
+export default async function CategorySlugPage({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string[] }>;
+  searchParams: Promise<Record<string, string | undefined>>;
+}) {
+  const [{ slug }, sp] = await Promise.all([params, searchParams]);
+  const category = slug[0] ? decodeURIComponent(slug[0]).toLowerCase() : "";
+  const subCategory = slug[1] ? decodeURIComponent(slug[1]).toLowerCase() : undefined;
+  const page = Math.max(1, Number(sp.page) || 1);
+
+  const [data, facets] = await Promise.all([
+    getProducts({
+      category,
+      subCategory,
+      sort: sp.sort,
+      page,
+      limit: 12,
+    }),
+    getProductFilterFacets().catch(() => ({ categories: [], brands: [] })),
+  ]);
+
+  const activeCategory = facets.categories.find(
+    (c) => c.name.toLowerCase() === category
+  );
+  const basePath = subCategory
+    ? `/categories/${encodeURIComponent(category)}/${encodeURIComponent(subCategory)}`
+    : `/categories/${encodeURIComponent(category)}`;
 
   return (
     <Container className="py-12">
-      <div className="mb-8 flex flex-wrap items-center justify-between gap-4">
-        <div>
-          <h1 className="text-3xl font-bold tracking-tight">Shopping Cart</h1>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            Review your items before proceeding to checkout.
-          </p>
-        </div>
-        {items.length > 0 && (
-          <Button
-            type="button"
-            variant="outline"
-            size="sm"
-            onClick={() => {
-              clearCart();
-              syncWithServer();
-            }}
+      <Reveal>
+        <div className="mb-8 border-b border-[var(--border)] pb-6">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-1.5 text-xs text-[var(--muted)]"
           >
-            Clear Cart
-          </Button>
-        )}
-      </div>
+            <Link href="/" className="hover:text-[var(--primary)]">
+              Home
+            </Link>
+            <span>/</span>
+            <Link href="/categories" className="hover:text-[var(--primary)]">
+              Departments
+            </Link>
+            <span>/</span>
+            {subCategory ? (
+              <>
+                <Link
+                  href={`/categories/${encodeURIComponent(category)}`}
+                  className="capitalize hover:text-[var(--primary)]"
+                >
+                  {category}
+                </Link>
+                <span>/</span>
+                <span className="font-medium capitalize text-[var(--foreground)]">
+                  {subCategory}
+                </span>
+              </>
+            ) : (
+              <span className="font-medium capitalize text-[var(--foreground)]">
+                {category}
+              </span>
+            )}
+          </nav>
 
-      {items.length === 0 ? (
-        <div className="rounded-2xl border border-[var(--border)] bg-white p-14 text-center">
-          <ShoppingBag className="mx-auto text-[var(--muted)]" size={40} />
-          <h2 className="mt-4 text-lg font-semibold">Your cart is empty</h2>
-          <p className="mt-1 text-sm text-[var(--muted)]">
-            Discover our latest products and add items to your cart.
+          <div className="mt-3 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.14em] text-[var(--primary)]">
+                Curated Department
+              </p>
+              <h1 className="mt-1 font-editorial text-3xl font-semibold capitalize tracking-tight sm:text-4xl">
+                {subCategory ? `${category} — ${subCategory}` : category}
+              </h1>
+            </div>
+            <p className="tabular-nums text-sm text-[var(--muted)]">
+              {data.total} {data.total === 1 ? "piece" : "pieces"} available
+            </p>
+          </div>
+
+          {activeCategory && activeCategory.subCategories.length > 0 && (
+            <div className="mt-5 flex flex-wrap gap-2">
+              <Link
+                href={`/categories/${encodeURIComponent(category)}`}
+                className={`rounded-md border px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+                  !subCategory
+                    ? "border-[var(--primary)] bg-[var(--primary)] !text-white"
+                    : "border-[var(--border)] bg-white text-[var(--foreground)] hover:border-[var(--primary)]"
+                }`}
+              >
+                All {category}
+              </Link>
+              {activeCategory.subCategories.map((sub) => {
+                const isActive = sub.toLowerCase() === subCategory;
+                return (
+                  <Link
+                    key={sub}
+                    href={`/categories/${encodeURIComponent(category)}/${encodeURIComponent(sub)}`}
+                    className={`rounded-md border px-3 py-1.5 text-xs font-medium capitalize transition-colors ${
+                      isActive
+                        ? "border-[var(--primary)] bg-[var(--primary)] !text-white"
+                        : "border-[var(--border)] bg-white text-[var(--foreground)] hover:border-[var(--primary)]"
+                    }`}
+                  >
+                    {sub}
+                  </Link>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </Reveal>
+
+      {data.products.length === 0 ? (
+        <div className="rounded-lg border border-[var(--border)] bg-white p-12 text-center">
+          <p className="font-editorial text-xl font-semibold">
+            No pieces found in this department
           </p>
-          <Link
-            href="/products"
-            className="mt-6 inline-flex rounded-lg bg-[var(--primary)] px-6 py-2.5 text-sm font-medium text-white hover:bg-[var(--primary-hover)]"
-          >
-            Browse Products
-          </Link>
+          <p className="mt-1.5 text-sm text-[var(--muted)]">
+            Explore another department or browse the full archive catalog.
+          </p>
+          <div className="mt-5 flex justify-center gap-3">
+            <Link
+              href="/categories"
+              className="rounded-md border border-[var(--border)] bg-white px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] hover:border-[var(--foreground)]"
+            >
+              All Departments
+            </Link>
+            <Link
+              href="/products"
+              className="rounded-md bg-[var(--primary)] px-4 py-2 text-xs font-medium uppercase tracking-[0.1em] !text-white hover:opacity-90"
+            >
+              Shop Archive
+            </Link>
+          </div>
         </div>
       ) : (
-        <div className="grid gap-8 lg:grid-cols-3">
-          <div className="space-y-4 lg:col-span-2">
-            {items.map((item) => (
-              <div
-                key={`${item.productId}-${item.variant}`}
-                className="flex flex-col gap-4 rounded-xl border border-[var(--border)] bg-white p-4 sm:flex-row sm:items-center"
-              >
-                <Link
-                  href={`/products/${item.productId}`}
-                  className="h-24 w-24 shrink-0 overflow-hidden rounded-lg bg-[#f7f5f2]"
-                >
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={item.image}
-                    alt={item.name}
-                    className="h-full w-full object-cover"
-                  />
-                </Link>
-
-                <div className="flex-1">
-                  <Link
-                    href={`/products/${item.productId}`}
-                    className="font-semibold hover:text-[var(--primary)]"
-                  >
-                    {item.name}
-                  </Link>
-                  <p className="mt-0.5 text-xs text-[var(--muted)]">
-                    Variant: {item.variant}
-                  </p>
-                  <p className="mt-1 text-sm font-medium">
-                    ₹{item.price.toLocaleString("en-IN")}
-                  </p>
-                </div>
-
-                <div className="flex items-center justify-between gap-4 sm:justify-end">
-                  <div className="inline-flex items-center rounded-lg border border-[var(--border)]">
-                    <button
-                      type="button"
-                      disabled={item.quantity <= 1}
-                      onClick={() => {
-                        decreaseQuantity(item.productId, item.variant);
-                        syncWithServer();
-                      }}
-                      aria-label="Decrease quantity"
-                      className="px-2.5 py-1.5 disabled:opacity-40"
-                    >
-                      <Minus size={14} />
-                    </button>
-                    <span className="min-w-[32px] text-center text-sm font-semibold">
-                      {item.quantity}
-                    </span>
-                    <button
-                      type="button"
-                      disabled={item.quantity >= item.stock}
-                      onClick={() => {
-                        increaseQuantity(item.productId, item.variant);
-                        syncWithServer();
-                      }}
-                      aria-label="Increase quantity"
-                      className="px-2.5 py-1.5 disabled:opacity-40"
-                    >
-                      <Plus size={14} />
-                    </button>
-                  </div>
-
-                  <p className="min-w-[80px] text-right font-semibold">
-                    ₹{(item.price * item.quantity).toLocaleString("en-IN")}
-                  </p>
-
-                  <button
-                    type="button"
-                    onClick={() => {
-                      removeItem(item.productId, item.variant);
-                      syncWithServer();
-                    }}
-                    aria-label={`Remove ${item.name}`}
-                    className="text-gray-400 transition hover:text-red-600"
-                  >
-                    <Trash2 size={18} />
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          {/* Summary */}
-          <div className="h-fit rounded-xl border border-[var(--border)] bg-white p-6">
-            <h2 className="text-lg font-bold">Order Summary</h2>
-            <div className="mt-4 space-y-3 border-b border-[var(--border)] pb-4 text-sm">
-              <div className="flex justify-between">
-                <span className="text-[var(--muted)]">Subtotal</span>
-                <span className="font-medium">₹{subtotal.toLocaleString("en-IN")}</span>
-              </div>
-              <div className="flex justify-between">
-                <span className="text-[var(--muted)]">Shipping</span>
-                <span className="font-medium">
-                  {shippingFee === 0 ? "Free" : `₹${shippingFee}`}
-                </span>
-              </div>
-              {subtotal < FREE_SHIPPING_THRESHOLD && (
-                <p className="text-xs text-[var(--muted)]">
-                  Add ₹{(FREE_SHIPPING_THRESHOLD - subtotal).toLocaleString("en-IN")} more for free shipping.
-                </p>
-              )}
-            </div>
-
-            <div className="mt-4 flex justify-between text-base font-bold">
-              <span>Total</span>
-              <span>₹{total.toLocaleString("en-IN")}</span>
-            </div>
-
-            <Button
-              type="button"
-              size="lg"
-              onClick={handleCheckout}
-              className="mt-6 w-full"
-            >
-              Proceed to Checkout
-            </Button>
-          </div>
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {data.products.map((product, idx) => (
+            <Reveal key={product._id} delay={(idx % 3) * 70} scale>
+              <ProductCard product={product} />
+            </Reveal>
+          ))}
         </div>
       )}
+
+      <Pagination
+        page={data.page}
+        totalPages={data.totalPages}
+        basePath={basePath}
+        searchParams={sp}
+      />
     </Container>
   );
 }
