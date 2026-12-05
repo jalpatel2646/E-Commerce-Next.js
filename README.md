@@ -58,13 +58,6 @@ A full-stack Next.js (App Router) e-commerce platform with a public **Storefront
 
 ---
 
-## Test Accounts
-
-- **Admin**: `admin@ecommerce.test` / `Admin@123`
-- **Customer**: `user@ecommerce.test` / `User@123`
-
----
-
 ## Order Status Transition Table
 
 Enforced on both the server (`backend/lib/order-status.ts`) and UI:
