@@ -1,4 +1,4 @@
-# The Meridian House — Full-Stack E-Commerce Store
+# The Meridian House
 
 A full-stack Next.js (App Router) e-commerce platform with a public **Storefront**, authenticated **Customer Account** portal, and role-protected **Admin Console**, built with MongoDB & Mongoose, Auth.js (NextAuth), Zustand, React Hook Form, and Zod.
 
@@ -6,11 +6,10 @@ A full-stack Next.js (App Router) e-commerce platform with a public **Storefront
 
 ## Implemented Features
 
-### Storefront (`/`, `/products`, `/categories`, `/inspect`, `/cart`)
+### Storefront (`/`, `/products`, `/categories`, `/cart`)
 - **Editorial Home & Curated Catalog**: Featured pieces, new arrivals, and a 137-item catalog mixed across curated labels (`Veirdo`, `Powerlook`, `The Bear House`, `Snitch`, `Blue Island`, `Bonkers Corner`, `SASSAFRAS`) and categories (`shirting`, `outerwear`, `knitwear`, `tailoring`, `womenswear`, `accessories`).
 - **Product Discovery & Filtering (`/products`)**: Server-side pagination with classic windowed controls, search, sorting (newest, price low-to-high, price high-to-low, rating), and sidebar filters for category, subcategory, brand, and price range.
 - **Department & Subcategory Browsing (`/categories`, `/categories/[...slug]`)**: Dynamic ISR pages for browsing any department or nested subcategory (e.g., `/categories/shirting/shirts`, `/categories/accessories/chains`).
-- **Atelier Inspection Room (`/inspect`)**: Interactive garment inspection studio with zoom loupe, multi-angle gallery switching, live stock indicators, and quick size/variant selection.
 - **Product Details (`/products/[id]`)**: SSG (`generateStaticParams`) + ISR (`60s`), multi-image gallery, size/variant selector, quantity selector, out-of-stock guards, wishlist toggle, related products, and verified-buyer reviews.
 - **Cart (`/cart`)**: Guest cart persisted in `localStorage` via Zustand (`persist`), live navbar item badge, quantity controls, item subtotals, shipping calculation, and automatic MongoDB cart merge upon login (`PUT /api/cart`).
 - **Informational Pages**: `/about`, `/contact`, and `/terms`.
@@ -53,9 +52,6 @@ A full-stack Next.js (App Router) e-commerce platform with a public **Storefront
 
 ### Storefront Catalog & Filters (`/products`)
 ![Storefront Catalog](docs/screenshots/storefront-products.png)
-
-### Atelier Inspection Room (`/inspect`)
-![Atelier Inspection Room](docs/screenshots/storefront-inspect.png)
 
 ### Admin Console Dashboard (`/admin`)
 ![Admin Dashboard](docs/screenshots/admin-dashboard.png)
