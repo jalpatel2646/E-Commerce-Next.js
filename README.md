@@ -3,7 +3,9 @@
 </div>
 
 <p align="center">
-  <strong>Live Demo:</strong> <a href="https://themeridianhouse.vercel.app">https://themeridianhouse.vercel.app</a>
+  <a href="https://themeridianhouse.vercel.app">
+    <img src="docs/live-demo-btn.svg" alt="Live Storefront — themeridianhouse.vercel.app" width="380" />
+  </a>
 </p>
 
 <p align="center">
