@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://themeridianhouse.vercel.app">
-    <img src="docs/live-demo-btn.svg" alt="Live Storefront — themeridianhouse.vercel.app" width="380" />
+    <img src="docs/live-demo-btn.svg" alt="The Meridian House — themeridianhouse.vercel.app" width="340" />
   </a>
 </p>
 

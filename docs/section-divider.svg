@@ -1,17 +1,17 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 28" width="100%" role="img" aria-label="Animated section divider">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 24" width="100%" role="img" aria-label="Animated section divider">
   <defs>
     <linearGradient id="divGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#E6DFD5" stop-opacity="0" />
-      <stop offset="25%" stop-color="#D6CCC0" stop-opacity="0.9" />
-      <stop offset="50%" stop-color="#6B1D2F" stop-opacity="0.85" />
-      <stop offset="75%" stop-color="#D6CCC0" stop-opacity="0.9" />
-      <stop offset="100%" stop-color="#E6DFD5" stop-opacity="0" />
+      <stop offset="0%" stop-color="#8C7A6B" stop-opacity="0" />
+      <stop offset="20%" stop-color="#8C7A6B" stop-opacity="0.4" />
+      <stop offset="50%" stop-color="#8B263E" stop-opacity="0.9" />
+      <stop offset="80%" stop-color="#8C7A6B" stop-opacity="0.4" />
+      <stop offset="100%" stop-color="#8C7A6B" stop-opacity="0" />
       <animate attributeName="x1" values="-60%;60%;-60%" dur="6s" repeatCount="indefinite" />
       <animate attributeName="x2" values="40%;160%;40%" dur="6s" repeatCount="indefinite" />
     </linearGradient>
   </defs>
-  <line x1="60" y1="14" x2="1140" y2="14" stroke="url(#divGrad)" stroke-width="1.5" />
-  <polygon points="0,-4.5 4.5,0 0,4.5 -4.5,0" fill="#6B1D2F" opacity="0.85">
-    <animateMotion dur="7s" repeatCount="indefinite" path="M 180,14 L 1020,14 L 180,14" />
+  <line x1="60" y1="12" x2="1140" y2="12" stroke="url(#divGrad)" stroke-width="1.2" />
+  <polygon points="0,-3.5 3.5,0 0,3.5 -3.5,0" fill="#8B263E" opacity="0.9">
+    <animateMotion dur="7s" repeatCount="indefinite" path="M 180,12 L 1020,12 L 180,12" />
   </polygon>
 </svg>
