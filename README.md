@@ -2,7 +2,9 @@
   <img src="docs/meridian-header.svg" alt="The Meridian House" width="100%" />
 </div>
 
-
+<p align="center">
+  <strong>Live Demo:</strong> <a href="https://themeridianhouse.vercel.app">https://themeridianhouse.vercel.app</a>
+</p>
 
 <p align="center">
   <img src="docs/section-divider.svg" alt="" width="100%" />
